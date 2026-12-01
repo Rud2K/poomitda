@@ -61,6 +61,16 @@ public class SecurityConfig {
         )
 
         .authorizeHttpRequests(authorize -> authorize
+            // 로그인 없이 OpenAPI 문서와 Swagger UI 조회 허용
+            .requestMatchers(
+                HttpMethod.GET,
+                "/v3/api-docs",
+                "/v3/api-docs/**",
+                "/v3/api-docs.yaml",
+                "/swagger-ui.html",
+                "/swagger-ui/**"
+            ).permitAll()
+
             // 로그인 없이 접근할 수 있는 회원가입 및 로그인 API
             .requestMatchers(
                 HttpMethod.POST,

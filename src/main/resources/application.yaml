@@ -30,3 +30,6 @@ post:
     enabled: false
     initial-delay-ms: 60000
     fixed-delay-ms: 60000
+
+springdoc:
+  default-produces-media-type: application/json
